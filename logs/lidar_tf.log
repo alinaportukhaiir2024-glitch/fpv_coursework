@@ -1,0 +1,5 @@
+[WARN] [1797612465.978369202] []: Old-style arguments are deprecated; see --help for new-style arguments
+[INFO] [1797612466.039718176] [static_transform_publisher_OdXc8KonufoZHxsh]: Spinning until stopped - publishing transform
+translation: ('0.000000', '0.000000', '0.120000')
+rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+from 'base_link' to 'lidar_link'

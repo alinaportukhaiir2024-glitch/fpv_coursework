@@ -1,0 +1,12 @@
+[INFO] [launch]: All log files can be found below /home/ser/.ros/log/2026-12-18-18-47-46-487605-DESKTOP-C0VA5EP-2038
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [2069]
+[async_slam_toolbox_node-1] [INFO] [1797612467.050922788] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [WARN] [1797612467.378951956] [slam_toolbox]: minimum laser range setting (0.0 m) exceeds the capabilities of the used Lidar (0.3 m)
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar]
+[async_slam_toolbox_node-1] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-1] W1218 18:49:23.939381  2089 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W1218 18:49:25.812574  2089 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W1218 18:49:26.438459  2089 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W1218 18:49:27.082137  2089 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] [INFO] [1797612709.605818195] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 1797612709.341 for reason 'discarding message because the queue is full'
