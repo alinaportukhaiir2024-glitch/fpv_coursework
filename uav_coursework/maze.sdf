@@ -1,0 +1,169 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="maze_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Ground Plane</uri>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Sun</uri>
+    </include>
+
+    <!-- ЗОВНІШНІЙ ПЕРИМЕТР 20x14 м (X: від +2 до -18, Y: від -7 до +7) -->
+    <model name="outer_north">
+      <static>true</static>
+      <pose>-8.0 7.0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>20.3 0.25 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>20.3 0.25 2.5</size></box></geometry>
+          <material><ambient>0.38 0.38 0.4 1</ambient><diffuse>0.38 0.38 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="outer_south">
+      <static>true</static>
+      <pose>-8.0 -7.0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>20.3 0.25 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>20.3 0.25 2.5</size></box></geometry>
+          <material><ambient>0.38 0.38 0.4 1</ambient><diffuse>0.38 0.38 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="outer_west">
+      <static>true</static>
+      <pose>-18.0 0.0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 14.3 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 14.3 2.5</size></box></geometry>
+          <material><ambient>0.38 0.38 0.4 1</ambient><diffuse>0.38 0.38 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="outer_east">
+      <static>true</static>
+      <pose>2.0 0.0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 14.3 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 14.3 2.5</size></box></geometry>
+          <material><ambient>0.38 0.38 0.4 1</ambient><diffuse>0.38 0.38 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ЛІНІЯ 1: Старт (0,0) відкритий, йдемо вліво або вгору -->
+    <!-- Стіна знизу, щоб задати перший поворот (прохід зверху Y від 1.5 до 7) -->
+    <model name="w1_south">
+      <static>true</static>
+      <pose>-2.0 -3.2 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 7.6 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 7.6 2.5</size></box></geometry>
+          <material><ambient>0.46 0.46 0.48 1</ambient><diffuse>0.46 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Тупик №1 праворуч від старту (знизу) -->
+    <model name="w1_deadend">
+      <static>true</static>
+      <pose>0.2 -3.8 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.6 0.25 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.6 0.25 2.5</size></box></geometry>
+          <material><ambient>0.46 0.46 0.48 1</ambient><diffuse>0.46 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ЛІНІЯ 2: Прохід на півдні (Y від -7 до -1.8), зверху перегороджено -->
+    <model name="w2_north">
+      <static>true</static>
+      <pose>-5.2 2.6 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 8.8 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 8.8 2.5</size></box></geometry>
+          <material><ambient>0.46 0.46 0.48 1</ambient><diffuse>0.46 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Тупик №2 (вгору між X=-2 і X=-5.2) -->
+    <model name="w2_deadend">
+      <static>true</static>
+      <pose>-3.6 4.0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.2 0.25 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.2 0.25 2.5</size></box></geometry>
+          <material><ambient>0.46 0.46 0.48 1</ambient><diffuse>0.46 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ЛІНІЯ 3: Прохід у центрі/зверху (Y від 1.0 до 7) -->
+    <model name="w3_south">
+      <static>true</static>
+      <pose>-8.6 -3.0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 8.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 8.0 2.5</size></box></geometry>
+          <material><ambient>0.46 0.46 0.48 1</ambient><diffuse>0.46 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Горизонтальна перегородка-козирок (створює Тупик №3 знизу) -->
+    <model name="w3_deadend">
+      <static>true</static>
+      <pose>-6.9 -4.4 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.4 0.25 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.4 0.25 2.5</size></box></geometry>
+          <material><ambient>0.46 0.46 0.48 1</ambient><diffuse>0.46 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ЛІНІЯ 4: Прохід знизу (Y від -7 до -2.0) -->
+    <model name="w4_north">
+      <static>true</static>
+      <pose>-12.0 2.5 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 9.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 9.0 2.5</size></box></geometry>
+          <material><ambient>0.46 0.46 0.48 1</ambient><diffuse>0.46 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Горизонтальна перегородка у верхньому коридорі (Тупик №4) -->
+    <model name="w4_deadend">
+      <static>true</static>
+      <pose>-10.3 3.6 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.4 0.25 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.4 0.25 2.5</size></box></geometry>
+          <material><ambient>0.46 0.46 0.48 1</ambient><diffuse>0.46 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ЛІНІЯ 5: Фінальний коридор до X=-18 -->
+    <model name="w5_south">
+      <static>true</static>
+      <pose>-15.2 -3.2 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 7.6 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 7.6 2.5</size></box></geometry>
+          <material><ambient>0.46 0.46 0.48 1</ambient><diffuse>0.46 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ДРОН IRIS (у повністю відкритій зоні 0, 0) -->
+    <include>
+      <uri>model://iris_with_ardupilot</uri>
+      <pose>0 0 0.2 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

@@ -1,0 +1,19 @@
+mission_node:
+  ros__parameters:
+    variant: 16
+    route_code: "R02"
+    waypoints_dx: [5.2, 7.8, 8.2, 5.8, 4.0]
+    waypoints_dy: [-0.1, 0.8, -0.4, -1.1, 0.2]
+    takeoff_altitude: 2.0
+    max_speed: 0.8
+    min_approach_speed: 0.20
+    slowdown_radius: 1.0
+    goal_tolerance: 0.20
+    safety_margin: 0.6
+    critical_obstacle_dist: 0.35
+    unknown_cell_cost: 3.0
+    smooth_path: true
+    replan_period_sec: 0.5
+    control_rate_hz: 20.0
+    mission_timeout_sec: 180.0
+    log_file: "/tmp/uav_variant16_log.jsonl"

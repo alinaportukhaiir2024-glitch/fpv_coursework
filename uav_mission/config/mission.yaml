@@ -1,0 +1,51 @@
+mission_node:
+  ros__parameters:
+    waypoints_x: [5.2, 7.8, 8.2, 5.8, 4.0]
+    waypoints_y: [-0.1, 0.8, -0.4, -1.1, 0.2]
+    offset_sign: -1.0
+    reach_tolerance: 0.20
+
+    planner: "dijkstra"
+    neighborhood: 8
+    heuristic_weight: 0.0
+    path_check_hysteresis: 0.15
+    safety_margin: 0.6
+    unknown_is_blocked: false
+    smoothing: true
+    goal_search_radius: 1.0
+
+    max_speed: 0.8
+    min_speed: 0.10
+    slowdown_radius: 1.0
+    lookahead: 0.5
+    speed_gain: 1.0
+    takeoff_altitude: 1.5
+    altitude_gain: 1.0
+    max_vz: 0.5
+
+    obstacle_stop_distance: 0.45
+    obstacle_cone_deg: 30.0
+    scan_timeout: 1.0
+    odom_timeout: 1.0
+    map_timeout: 5.0
+    tf_timeout: 1.0
+    no_path_timeout: 10.0
+    ready_timeout: 120.0
+    takeoff_timeout: 90.0
+    mission_timeout: 900.0
+    replan_min_period: 0.3
+
+    map_frame: "map"
+    base_frame: "base_link"
+    map_topic: "/map"
+    scan_topic: "/scan"
+    mavros_ns: ""
+    odom_topic: "/local_position/odom"
+    cmd_vel_topic: "/setpoint_velocity/cmd_vel"
+    state_topic: "/state"
+    guided_mode: "GUIDED"
+    land_mode: "LAND"
+    control_rate: 10.0
+
+    log_dir: "~/uav_logs"
+    run_id: "base"
